@@ -1,0 +1,508 @@
+```html
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TYSF Innovation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Prompt',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#071b16;
+color:white;
+overflow-x:hidden;
+}
+
+/* Particle Background */
+
+#particles-js{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* Bee */
+
+.bee{
+position:fixed;
+font-size:40px;
+pointer-events:none;
+z-index:9999;
+transition:.15s;
+}
+
+/* Navbar */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+backdrop-filter:blur(15px);
+background:rgba(0,0,0,.4);
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+color:#f9c74f;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+nav a:hover{
+color:#f9c74f;
+}
+
+/* Hero */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:0 10%;
+
+background:
+linear-gradient(rgba(0,0,0,.55),
+rgba(0,0,0,.75)),
+url("https://images.unsplash.com/photo-1464226184884-fa280b87c399");
+
+background-size:cover;
+background-position:center;
+}
+
+.hero-content{
+animation:fadeUp 1.5s ease;
+}
+
+.hero h1{
+font-size:65px;
+color:#f9c74f;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:22px;
+max-width:900px;
+margin:auto;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 40px;
+background:linear-gradient(45deg,#f9c74f,#ffb703);
+color:black;
+font-weight:bold;
+text-decoration:none;
+border-radius:50px;
+transition:.4s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 30px #f9c74f;
+}
+
+/* Sections */
+
+section{
+padding:100px 10%;
+}
+
+.title{
+font-size:45px;
+text-align:center;
+margin-bottom:50px;
+color:#f9c74f;
+}
+
+/* Cards */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,.1);
+transition:.4s;
+}
+
+.card:hover{
+
+transform:translateY(-15px);
+
+box-shadow:
+0 0 20px #f9c74f,
+0 0 40px #f9c74f,
+0 0 60px rgba(249,199,79,.4);
+
+}
+
+/* Statistics */
+
+.stats{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.stat-box{
+background:#0d2c25;
+padding:40px;
+border-radius:20px;
+width:250px;
+text-align:center;
+box-shadow:0 0 20px rgba(249,199,79,.2);
+}
+
+.stat-box h1{
+font-size:70px;
+color:#f9c74f;
+}
+
+/* Dashboard */
+
+.ai-panel{
+
+max-width:700px;
+margin:auto;
+
+padding:40px;
+
+background:
+rgba(255,255,255,.05);
+
+backdrop-filter:blur(15px);
+
+border-radius:20px;
+
+border:1px solid rgba(255,255,255,.1);
+
+font-family:monospace;
+
+box-shadow:
+0 0 30px rgba(0,255,136,.3);
+
+}
+
+.status{
+color:#00ff88;
+font-weight:bold;
+text-shadow:0 0 10px #00ff88;
+}
+
+/* Timeline */
+
+.timeline{
+max-width:900px;
+margin:auto;
+}
+
+.timeline-item{
+background:#102e25;
+padding:25px;
+margin:20px 0;
+border-left:5px solid #f9c74f;
+border-radius:10px;
+}
+
+/* Animation */
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(100px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* Footer */
+
+footer{
+padding:30px;
+text-align:center;
+background:black;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<div class="bee">🐝</div>
+
+<nav>
+
+<div class="logo">TYSF 2026</div>
+
+<ul>
+<li><a href="#about">ที่มา</a></li>
+<li><a href="#objective">วัตถุประสงค์</a></li>
+<li><a href="#results">ผลการทดลอง</a></li>
+<li><a href="#ai">AI Dashboard</a></li>
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Smart Parasitoid Wasp<br>
+Release Control System
+</h1>
+
+<p>
+การพัฒนาระบบควบคุมการปล่อยร่วมกับกากตะกอนน้ำผึ้งในท้องถิ่น
+เป็นอาหารเสริมให้กับแตนเบียนไข่
+เพื่อเพิ่มประสิทธิภาพในการควบคุมแมลงศัตรูพืชทางการเกษตร
+</p>
+
+<a href="#about" class="btn">
+Explore Innovation
+</a>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="title">ที่มาและความสำคัญ</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🐝 แตนเบียนไข่</h3>
+<p>แมลงตัวเบียนที่ช่วยควบคุมแมลงศัตรูพืชโดยธรรมชาติ</p>
+</div>
+
+<div class="card">
+<h3>🌡️ ปัญหา</h3>
+<p>อุณหภูมิและความชื้นสูงส่งผลต่ออัตราการรอดชีวิต</p>
+</div>
+
+<div class="card">
+<h3>🍯 แนวทางแก้ไข</h3>
+<p>ใช้กากตะกอนน้ำผึ้งชันโรงเป็นอาหารเสริม</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="objective">
+
+<h2 class="title">วัตถุประสงค์</h2>
+
+<div class="cards">
+
+<div class="card">
+ศึกษาผลของกากตะกอนน้ำผึ้งต่อแตนเบียนไข่
+</div>
+
+<div class="card">
+ศึกษาพฤติกรรมการฝังใจของแตนเบียนไข่
+</div>
+
+<div class="card">
+พัฒนาระบบควบคุมการปล่อยอัจฉริยะ
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">ขั้นตอนการวิจัย</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+ทดลองที่ 1 : ศึกษาผลของกากตะกอนน้ำผึ้ง
+</div>
+
+<div class="timeline-item">
+ทดลองที่ 2 : ศึกษาพฤติกรรมการฝังใจ
+</div>
+
+<div class="timeline-item">
+ทดลองที่ 3 : พัฒนาระบบควบคุมการปล่อย
+</div>
+
+</div>
+
+</section>
+
+<section id="results">
+
+<h2 class="title">ผลการทดลอง</h2>
+
+<div class="stats">
+
+<div class="stat-box">
+<h1 id="counter1">0</h1>
+<p>อัตราฟักตัวเพิ่มขึ้น</p>
+</div>
+
+<div class="stat-box">
+<h1 id="counter2">0</h1>
+<p>ลดความเสียหายจากศัตรูพืช</p>
+</div>
+
+<div class="stat-box">
+<h1 id="counter3">0</h1>
+<p>พฤติกรรมฝังใจต่อเหยื่อ</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="ai">
+
+<h2 class="title">AI Monitoring Dashboard</h2>
+
+<div class="ai-panel">
+
+<h3>🤖 Smart Release Control System</h3>
+
+<br>
+
+Temperature : 35°C
+
+<br><br>
+
+Humidity : 75%
+
+<br><br>
+
+Status :
+<span class="status">
+READY TO RELEASE
+</span>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+Thailand Young Scientist Festival (TYSF)
+</p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<script>
+
+particlesJS("particles-js",{
+
+particles:{
+number:{value:100},
+color:{value:"#f9c74f"},
+shape:{type:"circle"},
+opacity:{value:0.5},
+size:{value:3},
+move:{speed:2}
+}
+
+});
+
+const bee=document.querySelector('.bee');
+
+document.addEventListener('mousemove',(e)=>{
+
+bee.style.left=e.pageX+20+'px';
+bee.style.top=e.pageY+20+'px';
+
+});
+
+function animateValue(id,end){
+
+let start=0;
+
+let timer=setInterval(()=>{
+
+start+=end/50;
+
+document.getElementById(id).innerHTML=
+start.toFixed(1)+"×";
+
+if(start>=end){
+
+document.getElementById(id).innerHTML=
+end+"×";
+
+clearInterval(timer);
+
+}
+
+},30);
+
+}
+
+window.onload=()=>{
+
+animateValue("counter1",2.3);
+animateValue("counter2",3.4);
+animateValue("counter3",8);
+
+};
+
+</script>
+
+</body>
+</html>
+```
